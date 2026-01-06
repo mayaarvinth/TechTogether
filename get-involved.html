@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechTogether | Get Involved</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Header/Navigation */
+        header {
+            background: #fff;
+            padding: 1.5rem 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #2c5f8d;
+            font-family: 'Montserrat', sans-serif;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #2c5f8d;
+        }
+
+        .nav-links .take-action {
+            background: #2c5f8d;
+            color: white;
+            padding: 0.6rem 1.5rem;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+
+        .nav-links .take-action:hover {
+            background: #1e4466;
+            color: white;
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, #2c5f8d 0%, #4a90c9 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .page-header p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Intro Section */
+        .intro-section {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .intro-section h2 {
+            font-size: 2.5rem;
+            color: #2c5f8d;
+            margin-bottom: 1.5rem;
+        }
+
+        .intro-section p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        /* Ways to Help Section */
+        .ways-section {
+            background: #f8f9fa;
+            padding: 4rem 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .ways-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .way-card {
+            background: white;
+            border-radius: 8px;
+            padding: 2.5rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .way-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .way-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .way-card h3 {
+            color: #2c5f8d;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .way-card p {
+            font-size: 1.05rem;
+            color: #666;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .way-card ul {
+            text-align: left;
+            margin: 1.5rem 0;
+            padding-left: 1.5rem;
+        }
+
+        .way-card li {
+            color: #555;
+            margin-bottom: 0.5rem;
+        }
+
+        .way-button {
+            display: inline-block;
+            background: #2c5f8d;
+            color: white;
+            padding: 0.8rem 2rem;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: background 0.3s;
+            font-weight: 600;
+        }
+
+        .way-button:hover {
+            background: #1e4466;
+        }
+
+        /* Impact Section */
+        .impact-section {
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .impact-section h2 {
+            font-size: 2.5rem;
+            color: #2c5f8d;
+            margin-bottom: 2rem;
+        }
+
+        .impact-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .stat-item {
+            padding: 2rem;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #2c5f8d;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            color: #666;
+        }
+
+        /* Testimonial Section */
+        .testimonial-section {
+            background: linear-gradient(135deg, #4a90c9 0%, #2c5f8d 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .testimonial-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .testimonial {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.3rem;
+            font-style: italic;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .testimonial-author {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        /* Contact CTA Section */
+        .contact-cta {
+            padding: 4rem 2rem;
+            background: #f8f9fa;
+            text-align: center;
+        }
+
+        .contact-cta h2 {
+            font-size: 2.5rem;
+            color: #2c5f8d;
+            margin-bottom: 1rem;
+        }
+
+        .contact-cta p {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 2rem;
+        }
+
+        .contact-button {
+            display: inline-block;
+            background: #2c5f8d;
+            color: white;
+            padding: 1rem 2.5rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .contact-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Footer */
+        footer {
+            background: #2c5f8d;
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        footer p {
+            margin: 0.5rem 0;
+            font-size: 0.95rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .ways-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .impact-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header/Navigation -->
+    <header>
+        <nav>
+            <a href="index.html" class="logo">TechTogether</a>
+            <ul class="nav-links">
+                <li><a href="about.html">About</a></li>
+                <li><a href="workshops.html">Workshops</a></li>
+                <li><a href="get-involved.html" class="active">Get Involved</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="get-involved.html" class="take-action">Take Action</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <h1>Get Involved</h1>
+        <p>Join us in bridging the digital divide and empowering communities</p>
+    </section>
+
+    <!-- Intro Section -->
+    <section class="intro-section">
+        <h2>Make a Difference</h2>
+        <p>Whether you have time, skills, or resources to share, there are many ways to support TechTogether's mission of making technology accessible to everyone. Together, we can build a more digitally inclusive community.</p>
+    </section>
+
+    <!-- Ways to Help Section -->
+    <section class="ways-section">
+        <div class="container">
+            <div class="ways-grid">
+                <!-- Volunteer -->
+                <div class="way-card">
+                    <div class="way-icon">🙋</div>
+                    <h3>Volunteer</h3>
+                    <p>Share your tech skills and patience by becoming a workshop instructor or assistant. Help participants one-on-one during hands-on practice sessions.</p>
+                    <ul>
+                        <li>Workshop instructors</li>
+                        <li>Teaching assistants</li>
+                        <li>Event coordinators</li>
+                        <li>Tech support helpers</li>
+                    </ul>
+                    <a href="contact.html" class="way-button">Become a Volunteer</a>
+                </div>
+
+                <!-- Partner Organization -->
+                <div class="way-card">
+                    <div class="way-icon">🤝</div>
+                    <h3>Partner with Us</h3>
+                    <p>Bring TechTogether workshops to your community center, library, senior center, or organization. We provide the curriculum and training.</p>
+                    <ul>
+                        <li>Host workshop series</li>
+                        <li>Provide meeting space</li>
+                        <li>Help recruit participants</li>
+                        <li>Co-promote programs</li>
+                    </ul>
+                    <a href="contact.html" class="way-button">Become a Partner</a>
+                </div>
+
+                <!-- Donate -->
+                <div class="way-card">
+                    <div class="way-icon">💝</div>
+                    <h3>Contribute</h3>
+                    <p>Financial support helps us provide devices, materials, and resources to participants who need them, and allows us to expand our reach.</p>
+                    <ul>
+                        <li>Fund workshop materials</li>
+                        <li>Sponsor device lending</li>
+                        <li>Support program expansion</li>
+                        <li>Cover facility costs</li>
+                    </ul>
+                    <a href="contact.html" class="way-button">Make a Contribution</a>
+                </div>
+
+                <!-- Device Donation -->
+                <div class="way-card">
+                    <div class="way-icon">📱</div>
+                    <h3>Donate Devices</h3>
+                    <p>Help us build a lending library of tablets and laptops for participants who don't have their own devices to practice with at home.</p>
+                    <ul>
+                        <li>Tablets (iPad, Android)</li>
+                        <li>Laptops (Windows, Mac)</li>
+                        <li>Smartphones</li>
+                        <li>Accessories (chargers, cases)</li>
+                    </ul>
+                    <a href="contact.html" class="way-button">Donate Equipment</a>
+                </div>
+
+                <!-- Spread the Word -->
+                <div class="way-card">
+                    <div class="way-icon">📢</div>
+                    <h3>Spread the Word</h3>
+                    <p>Help us reach more people who could benefit from our workshops. Share information with your networks, family, and community.</p>
+                    <ul>
+                        <li>Share on social media</li>
+                        <li>Tell friends and family</li>
+                        <li>Post flyers in community</li>
+                        <li>Connect us with potential partners</li>
+                    </ul>
+                    <a href="contact.html" class="way-button">Get Materials</a>
+                </div>
+
+                <!-- Attend a Workshop -->
+                <div class="way-card">
+                    <div class="way-icon">🎓</div>
+                    <h3>Attend a Workshop</h3>
+                    <p>Join our next workshop series! Whether you're brand new to technology or want to build specific skills, we welcome all learners.</p>
+                    <ul>
+                        <li>10-week series</li>
+                        <li>Hands-on learning</li>
+                        <li>Small group setting</li>
+                        <li>All skill levels welcome</li>
+                    </ul>
+                    <a href="contact.html" class="way-button">Register for Workshop</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Section -->
+    <section class="impact-section">
+        <h2>Our Impact</h2>
+        <div class="impact-stats">
+            <div class="stat-item">
+                <div class="stat-number">500+</div>
+                <div class="stat-label">Participants Trained</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">50+</div>
+                <div class="stat-label">Workshops Completed</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">25+</div>
+                <div class="stat-label">Volunteer Instructors</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">15+</div>
+                <div class="stat-label">Partner Organizations</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonial Section -->
+    <section class="testimonial-section">
+        <h2>Voices from Our Community</h2>
+        <div class="testimonial">
+            "I was terrified of technology before TechTogether. Now I video chat with my grandchildren every week and manage my medical appointments online. This program gave me confidence I never thought I'd have."
+        </div>
+        <div class="testimonial-author">— Maria G., Workshop Graduate</div>
+    </section>
+
+    <!-- Contact CTA Section -->
+    <section class="contact-cta">
+        <h2>Ready to Get Started?</h2>
+        <p>Whatever way you choose to get involved, we'd love to hear from you.</p>
+        <a href="contact.html" class="contact-button">Contact Us Today</a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p><strong>TechTogether</strong></p>
+            <p>Fulshear, Texas | (201) 893-9815 | info@techtogether.org</p>
+            <p>&copy; 2026 TechTogether. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

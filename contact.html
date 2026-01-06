@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechTogether | Contact</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Header/Navigation */
+        header {
+            background: #fff;
+            padding: 1.5rem 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #2c5f8d;
+            font-family: 'Montserrat', sans-serif;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #2c5f8d;
+        }
+
+        .nav-links .take-action {
+            background: #2c5f8d;
+            color: white;
+            padding: 0.6rem 1.5rem;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+
+        .nav-links .take-action:hover {
+            background: #1e4466;
+            color: white;
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, #2c5f8d 0%, #4a90c9 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .page-header p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Contact Content Section */
+        .contact-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        /* Contact Info */
+        .contact-info h2 {
+            color: #2c5f8d;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-item {
+            margin-bottom: 2rem;
+        }
+
+        .contact-item h3 {
+            color: #2c5f8d;
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .contact-item p {
+            color: #666;
+            font-size: 1.1rem;
+            margin-left: 2rem;
+        }
+
+        .contact-item a {
+            color: #2c5f8d;
+            text-decoration: none;
+        }
+
+        .contact-item a:hover {
+            text-decoration: underline;
+        }
+
+        .icon {
+            font-size: 1.5rem;
+        }
+
+        /* Hours Box */
+        .hours-box {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 8px;
+            margin-top: 2rem;
+            border-left: 4px solid #2c5f8d;
+        }
+
+        .hours-box h3 {
+            color: #2c5f8d;
+            margin-bottom: 1rem;
+        }
+
+        .hours-box p {
+            color: #666;
+            margin-left: 0 !important;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Contact Form */
+        .contact-form-section h2 {
+            color: #2c5f8d;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-form-section p {
+            color: #666;
+            margin-bottom: 2rem;
+            font-size: 1.05rem;
+        }
+
+        .contact-form {
+            background: #f8f9fa;
+            padding: 2.5rem;
+            border-radius: 8px;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-family: 'Open Sans', sans-serif;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #2c5f8d;
+        }
+
+        .submit-button {
+            background: #2c5f8d;
+            color: white;
+            border: none;
+            padding: 1rem 2.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: background 0.3s;
+        }
+
+        .submit-button:hover {
+            background: #1e4466;
+        }
+
+        /* Map Section */
+        .map-section {
+            background: #f8f9fa;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .map-section h2 {
+            color: #2c5f8d;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .map-placeholder {
+            max-width: 1200px;
+            margin: 0 auto;
+            height: 400px;
+            background: linear-gradient(135deg, #4a90c9 0%, #2c5f8d 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            background: #2c5f8d;
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        footer p {
+            margin: 0.5rem 0;
+            font-size: 0.95rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .contact-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header/Navigation -->
+    <header>
+        <nav>
+            <a href="index.html" class="logo">TechTogether</a>
+            <ul class="nav-links">
+                <li><a href="about.html">About</a></li>
+                <li><a href="workshops.html">Workshops</a></li>
+                <li><a href="get-involved.html">Get Involved</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+                <li><a href="get-involved.html" class="take-action">Take Action</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <h1>Contact Us</h1>
+        <p>We'd love to hear from you. Reach out with questions, ideas, or to get involved.</p>
+    </section>
+
+    <!-- Contact Content -->
+    <section class="contact-content">
+        <!-- Contact Information -->
+        <div class="contact-info">
+            <h2>Get In Touch</h2>
+            
+            <div class="contact-item">
+                <h3><span class="icon">📧</span> Email</h3>
+                <p><a href="mailto:info@techtogether.org">info@techtogether.org</a></p>
+            </div>
+
+            <div class="contact-item">
+                <h3><span class="icon">📞</span> Phone</h3>
+                <p><a href="tel:+12018939815">(201) 893-9815</a></p>
+            </div>
+
+            <div class="contact-item">
+                <h3><span class="icon">📍</span> Location</h3>
+                <p>Fulshear, Texas<br>Serving communities throughout Central Texas</p>
+            </div>
+
+            <div class="hours-box">
+                <h3>Office Hours</h3>
+                <p><strong>Monday - Friday:</strong> 9:00 AM - 5:00 PM</p>
+                <p><strong>Saturday:</strong> By appointment</p>
+                <p><strong>Sunday:</strong> Closed</p>
+            </div>
+
+            <div class="contact-item" style="margin-top: 2rem;">
+                <h3><span class="icon">💬</span> Connect with Our Founder</h3>
+                <p>For partnership opportunities, media inquiries, or to discuss bringing TechTogether to your community, please reach out directly via email or phone.</p>
+            </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="contact-form-section">
+            <h2>Send Us a Message</h2>
+            <p>Fill out the form below and we'll get back to you within 1-2 business days.</p>
+            
+            <form class="contact-form" id="contactForm">
+                <div class="form-group">
+                    <label for="name">Name *</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone</label>
+                    <input type="tel" id="phone" name="phone">
+                </div>
+
+                <div class="form-group">
+                    <label for="interest">I'm interested in: *</label>
+                    <select id="interest" name="interest" required>
+                        <option value="">Please select...</option>
+                        <option value="attending">Attending a workshop</option>
+                        <option value="volunteering">Volunteering as an instructor</option>
+                        <option value="partnering">Partnership opportunities</option>
+                        <option value="donating">Making a contribution</option>
+                        <option value="devices">Donating devices</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Message *</label>
+                    <textarea id="message" name="message" required></textarea>
+                </div>
+
+                <button type="submit" class="submit-button">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="map-section">
+        <h2>Find Us</h2>
+        <div class="map-placeholder">
+            📍 Fulshear, Texas
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p><strong>TechTogether</strong></p>
+            <p>Fulshear, Texas | (201) 893-9815 | info@techtogether.org</p>
+            <p>&copy; 2026 TechTogether. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Simple form submission handler
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! We will get back to you within 1-2 business days.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>

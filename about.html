@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechTogether | About</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Header/Navigation */
+        header {
+            background: #fff;
+            padding: 1.5rem 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #2c5f8d;
+            font-family: 'Montserrat', sans-serif;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #2c5f8d;
+        }
+
+        .nav-links .take-action {
+            background: #2c5f8d;
+            color: white;
+            padding: 0.6rem 1.5rem;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+
+        .nav-links .take-action:hover {
+            background: #1e4466;
+            color: white;
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, #2c5f8d 0%, #4a90c9 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Content Section */
+        .content-section {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .content-section h2 {
+            font-size: 2.5rem;
+            color: #2c5f8d;
+            margin-bottom: 1.5rem;
+        }
+
+        .content-section h3 {
+            font-size: 1.8rem;
+            color: #333;
+            margin: 2rem 0 1rem;
+        }
+
+        .content-section p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 1.5rem;
+        }
+
+        .content-section ul {
+            margin: 1.5rem 0;
+            padding-left: 2rem;
+        }
+
+        .content-section li {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 0.8rem;
+            line-height: 1.8;
+        }
+
+        /* Mission Statement Box */
+        .mission-box {
+            background: #f8f9fa;
+            padding: 3rem;
+            border-radius: 8px;
+            border-left: 5px solid #2c5f8d;
+            margin: 3rem 0;
+        }
+
+        .mission-box h3 {
+            color: #2c5f8d;
+            margin-top: 0;
+        }
+
+        /* Values Grid */
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .value-item {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .value-item h4 {
+            color: #2c5f8d;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .value-item p {
+            font-size: 1rem;
+            margin-bottom: 0;
+        }
+
+        /* Contact Founder Section */
+        .founder-section {
+            background: linear-gradient(135deg, #4a90c9 0%, #2c5f8d 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        .founder-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .founder-section p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: white;
+        }
+
+        .founder-button {
+            display: inline-block;
+            background: white;
+            color: #2c5f8d;
+            padding: 1rem 2.5rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .founder-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Footer */
+        footer {
+            background: #2c5f8d;
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        footer p {
+            margin: 0.5rem 0;
+            font-size: 0.95rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .content-section h2 {
+                font-size: 2rem;
+            }
+
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header/Navigation -->
+    <header>
+        <nav>
+            <a href="index.html" class="logo">TechTogether</a>
+            <ul class="nav-links">
+                <li><a href="about.html" class="active">About</a></li>
+                <li><a href="workshops.html">Workshops</a></li>
+                <li><a href="get-involved.html">Get Involved</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="get-involved.html" class="take-action">Take Action</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <h1>About TechTogether</h1>
+    </section>
+
+    <!-- Content Section -->
+    <section class="content-section">
+        <div class="mission-box">
+            <h3>Our Mission</h3>
+            <p>TechTogether is dedicated to empowering communities through accessible, comprehensive digital education. We believe that technology literacy is a fundamental skill in today's world, and everyone deserves the opportunity to build confidence and competence with digital tools.</p>
+        </div>
+
+        <h2>What We Do</h2>
+        <p>We collaborate with communities to provide hands-on technology education through our comprehensive 10-week workshop series. Our curriculum is designed to meet participants where they are, building from basic device familiarity to advanced skills like online shopping, digital health management, and safe internet navigation.</p>
+
+        <p>Each workshop focuses on practical, everyday applications of technology, ensuring that participants can immediately apply what they learn to improve their daily lives. From communicating with family and friends to staying organized digitally, our program covers the essential skills needed to thrive in an increasingly digital world.</p>
+
+        <h3>Our Approach</h3>
+        <p>We understand that learning technology can feel overwhelming, especially for those who didn't grow up with smartphones and computers. That's why our approach emphasizes:</p>
+        <ul>
+            <li><strong>Patient, supportive instruction</strong> that moves at a comfortable pace</li>
+            <li><strong>Hands-on practice</strong> in every workshop to build real confidence</li>
+            <li><strong>Practical applications</strong> that connect directly to daily life</li>
+            <li><strong>Safe learning environment</strong> where questions are always welcomed</li>
+            <li><strong>Small group settings</strong> that allow for personalized attention</li>
+        </ul>
+
+        <h2>Our Values</h2>
+        <div class="values-grid">
+            <div class="value-item">
+                <h4>Accessibility</h4>
+                <p>Technology education should be available to everyone, regardless of age, background, or prior experience.</p>
+            </div>
+            <div class="value-item">
+                <h4>Empowerment</h4>
+                <p>We believe in building genuine confidence through understanding, not just following instructions.</p>
+            </div>
+            <div class="value-item">
+                <h4>Community</h4>
+                <p>Learning together strengthens both individuals and the communities they're part of.</p>
+            </div>
+            <div class="value-item">
+                <h4>Practical Focus</h4>
+                <p>Every lesson connects directly to real-world needs and everyday situations.</p>
+            </div>
+        </div>
+
+        <h2>Who We Serve</h2>
+        <p>Our workshops are designed for adults who want to build their digital skills and confidence. Whether you're a senior citizen learning to video chat with grandchildren, a professional looking to improve your technical skills, or anyone in between, our program provides the supportive environment and practical instruction you need.</p>
+
+        <p>We work with community centers, libraries, senior centers, and local organizations to bring our workshops directly to the communities that need them most.</p>
+
+        <h2>Our Impact</h2>
+        <p>Since our founding, TechTogether has helped hundreds of individuals overcome their technology anxieties and discover the joy and convenience that digital tools can bring to their lives. Our graduates stay connected with loved ones, manage their health more effectively, shop online with confidence, and continue learning throughout their lives.</p>
+    </section>
+
+    <!-- Contact Founder Section -->
+    <section class="founder-section">
+        <h2>Reach Our Founder</h2>
+        <p>Have questions about our program or want to bring TechTogether to your community? We'd love to hear from you.</p>
+        <a href="contact.html" class="founder-button">Get In Touch</a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p><strong>TechTogether</strong></p>
+            <p>Fulshear, Texas | (201) 893-9815 | info@techtogether.org</p>
+            <p>&copy; 2026 TechTogether. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechTogether | Workshops</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Header/Navigation */
+        header {
+            background: #fff;
+            padding: 1.5rem 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #2c5f8d;
+            font-family: 'Montserrat', sans-serif;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #2c5f8d;
+        }
+
+        .nav-links .take-action {
+            background: #2c5f8d;
+            color: white;
+            padding: 0.6rem 1.5rem;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+
+        .nav-links .take-action:hover {
+            background: #1e4466;
+            color: white;
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, #2c5f8d 0%, #4a90c9 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .page-header p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Intro Section */
+        .intro-section {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .intro-section p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        /* Workshops Section */
+        .workshops-section {
+            padding: 2rem 2rem 4rem;
+            background: #f8f9fa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .workshop-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .workshop-card {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 4px solid #4a90c9;
+        }
+
+        .workshop-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+
+        .workshop-card.highlight {
+            border-top: 4px solid #e67e22;
+        }
+
+        .workshop-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .workshop-number {
+            background: #2c5f8d;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .workshop-card.highlight .workshop-number {
+            background: #e67e22;
+        }
+
+        .workshop-card h3 {
+            color: #2c5f8d;
+            font-size: 1.5rem;
+            margin: 0;
+        }
+
+        .workshop-goal {
+            font-style: italic;
+            color: #666;
+            margin-bottom: 1rem;
+            font-size: 1.05rem;
+        }
+
+        .workshop-topics {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .workshop-topics li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: #555;
+        }
+
+        .workshop-topics li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #4a90c9;
+            font-weight: bold;
+        }
+
+        .practice-section {
+            background: #f0f7ff;
+            padding: 1rem;
+            border-radius: 5px;
+            margin-top: 1rem;
+        }
+
+        .practice-section strong {
+            color: #2c5f8d;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, #4a90c9 0%, #2c5f8d 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: white;
+            color: #2c5f8d;
+            padding: 1rem 2.5rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Footer */
+        footer {
+            background: #2c5f8d;
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        footer p {
+            margin: 0.5rem 0;
+            font-size: 0.95rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .workshop-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header/Navigation -->
+    <header>
+        <nav>
+            <a href="index.html" class="logo">TechTogether</a>
+            <ul class="nav-links">
+                <li><a href="about.html">About</a></li>
+                <li><a href="workshops.html" class="active">Workshops</a></li>
+                <li><a href="get-involved.html">Get Involved</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="get-involved.html" class="take-action">Take Action</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <h1>Workshop Curriculum</h1>
+        <p>A comprehensive 10-week journey to digital confidence</p>
+    </section>
+
+    <!-- Intro Section -->
+    <section class="intro-section">
+        <p>Our workshop series is carefully designed to build skills progressively, starting with basic device familiarity and advancing to practical applications like online shopping, digital health management, and creative expression. Each session includes hands-on practice to ensure real understanding and confidence.</p>
+    </section>
+
+    <!-- Workshops Section -->
+    <section class="workshops-section">
+        <div class="container">
+            <div class="workshop-grid">
+                <!-- Workshop 1 -->
+                <div class="workshop-card">
+                    <div class="workshop-header">
+                        <div class="workshop-number">1</div>
+                        <h3>Getting Comfortable with Technology</h3>
+                    </div>
+                    <p class="workshop-goal">Goal: Build confidence and familiarity with devices</p>
+                    <ul class="workshop-topics">
+                        <li>Parts of a device (tablet, phone, computer)</li>
+                        <li>Wi-Fi, airplane mode, charging, adjusting brightness, text size</li>
+                        <li>Accessibility settings (magnifier, voice assistant)</li>
+                    </ul>
+                    <div class="practice-section">
+                        <strong>Practice:</strong> Take a photo, adjust brightness, use voice commands ("Hey Google, what's the weather?")
+                    </div>
+                </div>
+
+                <!-- Workshop 2 -->
+                <div class="workshop-card">
+                    <div class="workshop-header">
+                        <div class="workshop-number">2</div>
+                        <h3>Communicating with Family and Friends</h3>
+                    </div>
+                    <p class="workshop-goal">Goal: Use digital communication safely and effectively</p>
+                    <ul class="workshop-topics">
+                        <li>Texting, emojis, and photo sharing</li>
+                        <li>Creating a group chat (WhatsApp, iMessage, Messenger)</li>
+                        <li>Managing notifications (muting, silencing, customizing)</li>
+                    </ul>
+                    <div class="practice-section">
+                        <strong>Practice:</strong> Create a group, send a message, mute a chat thread
+                    </div>
+                </div>
+
+                <!-- Workshop 3 -->
+                <div class="workshop-card">
+                    <div class="workshop-header">
+                        <div class="workshop-number">3</div>
+                        <h3>Understanding the Internet</h3>
+                    </div>
+                    <p class="workshop-goal">Goal: Build digital curiosity and judgment</p>
+                    <ul class="workshop-topics">
+                        <li>How browsers and search engines work</li>
+                        <li>What URLs, tabs, and bookmarks are</li>
+                        <li>How to search effectively ("how to make banana bread")</li>
+                        <li>Understanding credible sources (gov, edu, org)</li>
+                    </ul>
+                    <div class="practice-section">
+                        <strong>Practice:</strong> Search for a hobby, save a bookmark, find local events
+                    </div>
+                </div>
+
+                <!-- Workshop 4 -->
+                <div class="workshop-card">
+                    <div class="workshop-header">
+                        <div class="workshop-number">4</div>
+                        <h3>Staying Organized Digitally</h3>
+                    </div>
+                    <p class="workshop-goal">Goal: Learn tools for time and task management</p>
+                    <ul class="workshop-topics">
+                        <li>Calendar apps (Google/Apple)</li>
+                        <li>Shortcuts</li>
+                        <li>Add events, reminders, and recurring medication alerts</li>
+                        <li>Using notes/lists apps for shopping or to-do lists</li>
+                    </ul>
+                    <div class="practice-section">
+                        <strong>Practice:</strong> Add a "doctor appointment" and "pill reminder" with alerts
+                    </div>
+                </div>
+
+                <!-- Workshop 5 -->
+                <div class="workshop-card">
+                    <div class="workshop-header">
+                        <div class="workshop-number">5</div>
+                        <h3>Online Safety & Scam Awareness</h3>
+                    </div>
+                    <p class="workshop-goal">Goal: Build digital confidence through protection</p>
+                    <ul class="workshop-topics">
+                        <li>Recognizing scams and phishing attempts</li>
+                        <li>Common red flags ("urgent," "verify your account," "you've won!")</li>
+                        <li>Safe password creation and password manager basics</li>
+                        <li>Two-factor authentication & device updates</li>
+                    </ul>
+                    <div class="practice-section">
+                        <strong>Practice:</strong> Spot real vs fake messages (interactive quiz)
+                    </div>
+                </div>
+
+                <!-- Workshop 6 -->
+                <div class="workshop-card">
+                    <div class="workshop-header">
+                        <div class="workshop-number">6</div>
+                        <h3>Everyday Apps for Convenience</h3>
+                    </div>
+                    <p class="workshop-goal">Goal: Show technology's value in daily life</p>
+                    <ul class="workshop-topics">
+                        <li>Using Maps for directions</li>
+                        <li>Checking Weather or News apps</li>
+                        <li>Setting alarms and timers</li>
+                        <li>Exploring Music/Podcast apps</li>
+                    </ul>
+                    <div class="practice-section">
+                        <strong>Practice:</strong> Get directions to a café, set a weather alert
+                    </div>
+                </div>
+
+                <!-- Workshop 7 -->
+                <div class="workshop-card">
+                    <div class="workshop-header">
+                        <div class="workshop-number">7</div>
+                        <h3>Entertainment & Creativity</h3>
+                    </div>
+                    <p class="workshop-goal">Goal: Explore how technology can bring joy</p>
+                    <ul class="workshop-topics">
+                        <li>YouTube, Spotify, and streaming basics</li>
+                        <li>Searching and subscribing safely</li>
+                        <li>Downloading e-books or audiobooks (Libby, Kindle)</li>
+                    </ul>
+                    <div class="practice-section">
+                        <strong>Practice:</strong> Watch a favorite singer or add a playlist
+                    </div>
+                </div>
+
+                <!-- Workshop 8 -->
+                <div class="workshop-card">
+                    <div class="workshop-header">
+                        <div class="workshop-number">8</div>
+                        <h3>Online Shopping & Money Safety</h3>
+                    </div>
+                    <p class="workshop-goal">Goal: Build confidence in online transactions</p>
+                    <ul class="workshop-topics">
+                        <li>How to identify secure websites ("https")</li>
+                        <li>Online shopping (Amazon, grocery delivery)</li>
+                        <li>Using digital payments safely (PayPal, Apple Pay)</li>
+                        <li>Understanding shipping, returns, and receipts</li>
+                    </ul>
+                    <div class="practice-section">
+                        <strong>Practice:</strong> Add an item to cart (without buying)
+                    </div>
+                </div>
+
+                <!-- Workshop 9 -->
+                <div class="workshop-card">
+                    <div class="workshop-header">
+                        <div class="workshop-number">9</div>
+                        <h3>Digital Health & Wellbeing</h3>
+                    </div>
+                    <p class="workshop-goal">Goal: Use tech to support health and peace of mind</p>
+                    <ul class="workshop-topics">
+                        <li>Fitness & step tracking</li>
+                        <li>Telehealth and online doctor visits</li>
+                        <li>Using health apps for medication or appointments</li>
+                        <li>Managing screen time, avoiding misinformation</li>
+                    </ul>
+                    <div class="practice-section">
+                        <strong>Practice:</strong> Try a simple health app or daily tracker
+                    </div>
+                </div>
+
+                <!-- Workshop 10 -->
+                <div class="workshop-card highlight">
+                    <div class="workshop-header">
+                        <div class="workshop-number">10</div>
+                        <h3>Tech Confidence Celebration</h3>
+                    </div>
+                    <p class="workshop-goal">Goal: Review, reinforce, and celebrate growth</p>
+                    <ul class="workshop-topics">
+                        <li>Review major topics</li>
+                        <li>Open Q&A: troubleshooting or curiosity hour</li>
+                        <li>Showcase: learners demonstrate something they've mastered</li>
+                        <li>Certificates and photos</li>
+                    </ul>
+                    <div class="practice-section">
+                        <strong>Optional:</strong> Invite families for a "TechTogether Showcase"
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <h2>Ready to Join a Workshop?</h2>
+        <p>Start your journey to digital confidence today</p>
+        <a href="get-involved.html" class="cta-button">Register Now</a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p><strong>TechTogether</strong></p>
+            <p>Fulshear, Texas | (201) 893-9815 | info@techtogether.org</p>
+            <p>&copy; 2026 TechTogether. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
